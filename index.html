@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroWasteByte Foundation</title>
+    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Updated: Changed back to lighter slate-50 */
+            background-color: #f8fafc; /* Tailwind's slate-50 */
+        }
+        .public-nav-link.active {
+            color: #2563eb; /* text-blue-600 */
+            font-weight: 600; /* font-semibold */
+        }
+        /* New: Added fade-in animation for dashboard and tabs */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div id="app" class="w-full max-w-6xl mx-auto p-4">
+
+        <!-- ===== Public View (Logged Out) ===== --><div id="public-view">
+            <!-- Public Navbar --><nav class="bg-white p-4 rounded-xl shadow-lg shadow-slate-100 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <!-- Updated: Replaced old logo with user's provided image --><img src="https://assets-c3d32029-7b3b-486a-8488-8cd316499824.ms-azr.ms/assets/logo.png" alt="ZeroWasteByte Foundation Logo" class="h-8 md:h-9">
+                </div>
+                <div class="flex items-center gap-6" id="public-nav-links">
+                    <a href="#" class="public-nav-link text-gray-600 hover:text-blue-600 font-medium" data-view="hero">Home</a>
+                    <a href="#" class="public-nav-link text-gray-600 hover:text-blue-600 font-medium" data-view="about">About</a>
+                    <a href="#" class="public-nav-link text-gray-600 hover:text-blue-600 font-medium" data-view="donate">Donate</a>
+                    <a href="#" class="public-nav-link text-gray-600 hover:text-blue-600 font-medium" data-view="contact">Contact</a>
+                    
+                    <!-- Login Dropdown --><div class="relative" id="login-dropdown-container">
+                        <button id="login-dropdown-btn" class="bg-gradient-to-r from-blue-600 to-blue-500 text-white py-2 px-5 rounded-lg font-semibold shadow-md hover:from-blue-700 hover:to-blue-600 transition-all">
+                            Login <i class="fa-solid fa-caret-down ml-1 text-xs"></i>
+                        </button>
+                        <div id="login-dropdown-menu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-10 overflow-hidden">
+                            <a href="#" id="login-pg" class="block px-4 py-3 text-gray-700 hover:bg-gray-100 font-medium">
+                                <i class="fa-solid fa-store mr-2 w-5 text-center"></i>Log in as PG Owner
+                            </a>
+                            <a href="#" id="login-ngo" class="block px-4 py-3 text-gray-700 hover:bg-gray-100 font-medium">
+                                <i class="fa-solid fa-users mr-2 w-5 text-center"></i>Log in as NGO
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Public Hero Section (NEW DESIGN BASED ON USER IMAGE) --><div id="public-hero-view" class="public-view-section bg-white my-8 rounded-xl shadow-xl shadow-blue-50/50 overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-5">
+                    
+                    <!-- Left Side: Text, CTA, and Image --><div class="md:col-span-2 bg-orange-50/50 p-8 md:p-12 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block bg-orange-100 text-orange-700 text-sm font-semibold px-4 py-1 rounded-full border border-orange-200">
+                                Food to Needy
+                            </span>
+                            <h1 class="text-4xl font-bold text-gray-800 mt-4 mb-4">Feed the hungry, nourish a soul.</h1>
+                            <p class="text-xl text-gray-600 max-w-lg mb-8">Your surplus food can be a lifeline. Join us to connect with NGOs and make sure no good food goes to waste.</p>
+                            
+                            <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                                <button id="hero-donate-btn" class="flex-1 bg-gradient-to-r from-blue-600 to-blue-500 text-white py-3 px-8 rounded-lg font-semibold text-lg shadow-md hover:from-blue-700 hover:to-blue-600 transition-all duration-300 transform hover:-translate-y-0.5">
+                                    <i class="fa-solid fa-gift mr-2"></i>Donate Now
+                                </button>
+                                <button id="hero-list-btn" class="flex-1 bg-gray-100 text-gray-800 py-3 px-8 rounded-lg font-semibold text-lg shadow-md hover:bg-gray-200 transition-all duration-300 transform hover:-translate-y-0.5">
+                                    <i class="fa-solid fa-store mr-2"></i>List Surplus
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Updated: Replaced Google Share link with a working placeholder. --><!-- Please replace this with a direct image link (e.g., from Imgur) --><img src="https://placehold.co/600x400/fff7ed/6b7280" alt="Two children" class="rounded-lg shadow-md w-full h-auto object-cover">
+                    </div>
+
+                    <!-- Right Side: Image Collage --><div class="md:col-span-3 grid grid-cols-2 gap-2 p-4">
+                        <img src="https://placehold.co/600x400/d1d5db/6b7280" alt="Collage Image 1" class="rounded-lg shadow-md h-full w-full object-cover col-span-2">
+                        <img src="https://placehold.co/400x400/d1d5db/6b7280" alt="Collage Image 2" class="rounded-lg shadow-md h-full w-full object-cover">
+                        <img src="https://placehold.co/400x400/d1d5db/6b7280" alt="Collage Image 3" class="rounded-lg shadow-md h-full w-full object-cover">
+                        <img src="https://placehold.co/400x300/d1d5db/6b7280" alt="Collage Image 4" class="rounded-lg shadow-md h-full w-full object-cover">
+                        <!-- Updated: Fixed the empty src="" with a placeholder --><img src="https://placehold.co/400x300/d1d5db/6b7280" alt="Collage Image 5" class="rounded-lg shadow-md h-full w-full object-cover">
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <!-- Public About Section --><div id="public-about-view" class="public-view-section hidden bg-white my-8 p-8 md:p-12 rounded-xl shadow-xl shadow-slate-100">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Section Title --><div class="text-center mb-12">
+                        <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Mission: Zero Waste, Zero Hunger</h2>
+                        <p class="text-xl text-gray-600 max-w-3xl mx-auto">We are a technology-driven, non-profit platform dedicated to solving the twin problems of food waste and hunger. We connect those with surplus to those in need, efficiently and reliably.</p>
+                    </div>
+
+                    <!-- How It Works Section --><div class="mb-16">
+                        <h3 class="text-3xl font-semibold text-gray-800 text-center mb-8">How It Works</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                            <!-- Step 1 --><div class="bg-gray-50 p-6 rounded-xl shadow-lg shadow-slate-100 border border-gray-200">
+                                <i class="fa-solid fa-store text-5xl text-blue-600 mb-4"></i>
+                                <h4 class="text-2xl font-semibold text-gray-800 mb-2">1. List Surplus</h4>
+                                <p class="text-gray-600">PG Owners & restaurants list their surplus food on our platform in seconds.</p>
+                            </div>
+                            <!-- Step 2 --><div class="bg-gray-50 p-6 rounded-xl shadow-lg shadow-slate-100 border border-gray-200">
+                                <i class="fa-solid fa-bell text-5xl text-blue-600 mb-4"></i>
+                                <h4 class="text-2xl font-semibold text-gray-800 mb-2">2. Connect Instantly</h4>
+                                <p class="text-gray-600">Verified NGOs in the area are immediately notified about the available food.</p>
+                            </div>
+                            <!-- Step 3 --><div class="bg-gray-50 p-6 rounded-xl shadow-lg shadow-slate-100 border border-gray-200">
+                                <i class="fa-solid fa-truck-pickup text-5xl text-blue-600 mb-4"></i>
+                                <h4 class="text-2xl font-semibold text-gray-800 mb-2">3. Feed the Needy</h4>
+                                <p class="text-gray-600">The NGO claims the food, picks it up, and distributes it to people who need it most.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Our Impact Section --><div>
+                        <h3 class="text-3xl font-semibold text-gray-800 text-center mb-8">Our Impact (So Far)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                            <!-- Stat 1 --><div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                                <span class="block text-5xl font-bold text-blue-600" data-target="10000">10,000+</span>
+                                <span class="text-xl font-semibold text-gray-700">Meals Served</span>
+                            </div>
+                            <!-- Stat 2 --><div class="bg-green-50 p-6 rounded-xl border border-green-200">
+                                <span class="block text-5xl font-bold text-green-600" data-target="150">150+</span>
+                                <span class="text-xl font-semibold text-gray-700">PG Owners Joined</span>
+                            </div>
+                            <!-- Stat 3 --><div class="bg-indigo-50 p-6 rounded-xl border border-indigo-200">
+                                <span class="block text-5xl font-bold text-indigo-600" data-target="45">45+</span>
+                                <span class="text-xl font-semibold text-gray-700">NGO Partners</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Public Donate Section --><div id="public-donate-view" class="public-view-section hidden my-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Main Content --><div class="lg:col-span-2 bg-white p-8 rounded-xl shadow-xl shadow-slate-100">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-4">Food to Needy</h2>
+                        <p class="text-lg text-gray-600 mb-6">Feed the hungry nourish a soul. Your contribution can make a significant impact. Our platform connects surplus food, but the need for resources like containers, transport, and additional meals is constant. Help us support the NGOs and volunteers working tirelessly on the ground.</p>
+                        
+                        <!-- Updated: Image Gallery now interactive cards --><div class="grid grid-cols-2 gap-4 mb-6">
+                            <!-- Card 1 --><a href="#" class="relative block rounded-lg shadow-md overflow-hidden transition-all duration-300 group hover:shadow-xl hover:-translate-y-1">
+                                <img src="https://placehold.co/600x400/3b82f6/white" alt="Donation" class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                                <h4 class="absolute bottom-4 left-4 text-2xl font-bold text-white">Feeding Souls</h4>
+                            </a>
+                            <!-- Card 2 --><a href="#" class="relative block rounded-lg shadow-md overflow-hidden transition-all duration-300 group hover:shadow-xl hover:-translate-y-1">
+                                <img src="https://placehold.co/600x400/10b981/white" alt="Volunteers" class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                                <h4 class="absolute bottom-4 left-4 text-2xl font-bold text-white">Our Volunteers</h4>
+                            </a>
+                            <!-- Card 3 --><a href="#" class="relative block rounded-lg shadow-md overflow-hidden transition-all duration-300 group hover:shadow-xl hover:-translate-y-1">
+                                <img src="https://placehold.co/600x400/6366f1/white" alt="Connecting" class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                                <h4 class="absolute bottom-4 left-4 text-2xl font-bold text-white">Surplus Connect</h4>
+                            </a>
+                            <!-- Card 4 --><a href="#" class="relative block rounded-lg shadow-md overflow-hidden transition-all duration-300 group hover:shadow-xl hover:-translate-y-1">
+                                <!-- FIXED: Changed httpsTwo:// to https:// --><img src="https://placehold.co/600x400/ef4444/white" alt="Impact" class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                                <h4 class="absolute bottom-4 left-4 text-2xl font-bold text-white">Make a Difference</h4>
+                            </a>
+                        </div>
+                        <p class="text-gray-600">These images represent the collective effort of PGs and NGOs. Every donation, whether it's food, items, or funds, helps create these moments of relief and happiness.</p>
+                    </div>
+                    
+                    <!-- Donation Sidebar --><div class="lg:col-span-1 space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-xl shadow-slate-100">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-4">Donate Now</h3>
+                            <p class="text-gray-600 mb-4">Your financial support helps us cover operational costs, buy packing materials, and support NGOs directly.</p>
+                            
+                            <!-- QR Code --><div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <p class="font-medium text-gray-700 mb-2">Pay via UPI / QR Code</p>
+                                <!-- Updated: Replaced placeholder with a real-looking generic QR code --><img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=ZeroWasteByteFoundationDonation&qzone=2" alt="QR Code" class="w-48 h-48 mx-auto rounded-lg border-4 border-white shadow-md p-1">
+                                <div class="flex justify-center gap-4 mt-2 text-2xl text-gray-600">
+                                    <i class="fa-brands fa-google-pay"></i>
+                                    <i class="fa-brands fa-paypal"></i> <!-- Using PayPal as stand-in for Paytm --><i class="fa-brands fa-amazon-pay"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Bank Transfer --><div class="mt-6">
+                                <h4 class="text-lg font-semibold text-gray-700 mb-2">Bank Transfer</h4>
+                                <div class="p-4 bg-gray-50 rounded-lg space-y-2 text-sm text-gray-800">
+                                    <p><strong>Bank:</strong> Axis Bank (Demo)</p>
+                                    <p><strong>A/C Name:</strong> ZeroWasteByte Foundation</p>
+                                    <p><strong>A/C Number:</strong> 000123456789</p>
+                                    <p><strong>IFSC:</strong> AXIS0000001</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== New "Fulfill an Item Request" Section ===== --><div class="mt-16">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Fulfill an Item Request</h2>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Our NGO partners need more than just food. You can help by donating essential items. Log in as a PG Owner to fulfill a request.
+                    </p>
+                    <div id="public-fulfill-requests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Public item requests will be dynamically inserted here --></div>
+                </div>
+            </div>
+
+            <!-- Public Contact Section --><div id="public-contact-view" class="public-view-section hidden my-8">
+                <div class="bg-white p-8 rounded-xl shadow-xl shadow-slate-100">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Get in Touch</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <!-- Contact Form --><form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                <input type="text" id="contact-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                <input type="email" id="contact-email" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label for="contact-subject" class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                                <input type="text" id="contact-subject" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label for="contact-message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                                <textarea id="contact-message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                            </div>
+                            <div class="text-left">
+                                <button type="submit" class="bg-gradient-to-r from-blue-600 to-blue-500 text-white py-3 px-8 rounded-lg font-semibold shadow-md hover:from-blue-700 hover:to-blue-600 transition-all duration-300 transform hover:-translate-y-0.5">
+                                    <i class="fa-solid fa-paper-plane mr-2"></i>Send Message
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <!-- Contact Info & Map --><div class="space-y-8">
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Contact Information</h3>
+                                <div class="space-y-4 text-gray-700">
+                                    <p class="flex items-start">
+                                        <i class="fa-solid fa-location-dot w-6 text-center text-xl text-blue-600 mt-1"></i>
+                                        <span class="ml-3">
+                                            <strong class="block text-gray-800">Our Office</strong>
+                                            123 Surplus St, Hope Avenue <br> Bangalore, KA 560001
+                                        </span>
+                                    </p>
+                                    <p class="flex items-start">
+                                        <i class="fa-solid fa-envelope w-6 text-center text-xl text-blue-600 mt-1"></i>
+                                        <span class="ml-3">
+                                            <strong class="block text-gray-800">Email Us</strong>
+                                            info@zerowastebyte.demo
+                                        </span>
+                                    </p>
+                                    <p class="flex items-start">
+                                        <i class="fa-solid fa-phone w-6 text-center text-xl text-blue-600 mt-1"></i>
+                                        <span class="ml-3">
+                                            <strong class="block text-gray-800">Call Us</strong>
+                                            +91 (80) 1234 5678
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Find Us Here</h3>
+                                <div class="w-full h-64 bg-gray-200 rounded-lg shadow-inner overflow-hidden">
+                                    <iframe 
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248756.0431441818!2d77.49085208647754!3d12.95429457635671!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka%2C%20India!5e0!3m2!1sen!2sus!4v1693300000000!5m2!1sen!2sus" 
+                                        class="w-full h-full"
+                                        style="border:0;" 
+                                        allowfullscreen="" 
+                                        loading="lazy" 
+                                        referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== Main Application (Logged In) ===== --><!-- Updated: Added fade-in class for initial login animation --><div id="main-app" class="hidden w-full fade-in">
+            <!-- Header --><header class="flex justify-between items-center mb-6 p-4 bg-white rounded-xl shadow-lg shadow-slate-100">
+                <div class="flex items-center gap-2">
+                    <!-- Updated: Replaced old logo with user's provided image --><img src="https://assets-c3d32029-7b3b-486a-8488-8cd316499824.ms-azr.ms/assets/logo.png" alt="ZeroWasteByte Foundation Logo" class="h-8 md:h-9">
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <div class="font-semibold text-gray-700" id="user-name"></div>
+                        <div class="text-sm text-blue-600 font-medium" id="user-role"></div>
+                    </div>
+                    <button id="logout-btn" class="text-gray-500 hover:text-red-600 transition-colors">
+                        <i class="fa-solid fa-right-from-bracket text-2xl"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- New: Welcome Banner --><div id="welcome-banner" class="hidden p-6 mb-6 rounded-xl text-white bg-gradient-to-r from-blue-600 to-blue-500 shadow-xl shadow-blue-500/30">
+                <h2 class="text-3xl font-bold mb-1">Welcome, <span id="welcome-user-name"></span>!</h2>
+                <p class="text-lg text-blue-100" id="welcome-message"></p>
+            </div>
+
+            <!-- ===== PG Owner View ===== --><div id="pg-view" class="hidden w-full">
+                <!-- Tabs --><div class="mb-4 border-b border-gray-200">
+                    <nav class="flex -mb-px space-x-4 overflow-x-auto" aria-label="Tabs">
+                        <button class="tab-btn py-4 px-2 text-lg whitespace-nowrap" data-tab="add-surplus">
+                            <i class="fa-solid fa-plus mr-2"></i>Add Surplus
+                        </button>
+                        <button class="tab-btn py-4 px-2 text-lg whitespace-nowrap" data-tab="pg-listings">
+                            <i class="fa-solid fa-list-check mr-2"></i>My Listings
+                        </button>
+                        <button class="tab-btn py-4 px-2 text-lg whitespace-nowrap" data-tab="fulfill-requests">
+                            <i class="fa-solid fa-box-open mr-2"></i>Fulfill Requests
+                        </button>
+                    </nav>
+                </div>
+                
+                <!-- Tab Content: Add Surplus --><div id="add-surplus-tab" class="bg-white p-8 rounded-xl shadow-xl shadow-slate-100">
+                    <form id="add-food-form" class="space-y-6">
+                        <h2 class="text-2xl font-semibold text-gray-800">List Your Surplus Items</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Food Name --><div>
+                                <label for="food-name" class="block text-sm font-medium text-gray-700 mb-1">Food Name / Description</label>
+                                <input type="text" id="food-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" placeholder="e.g., Cooked Rice & Dal" required>
+                            </div>
+                            <!-- Quantity --><div>
+                                <label for="food-quantity" class="block text-sm font-medium text-gray-700 mb-1">Quantity (Feeds how many?)</label>
+                                <input type="text" id="food-quantity" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" placeholder="e.g., Feeds 10-15 people" required>
+                            </div>
+                            <!-- Pickup Time --><div>
+                                <label for="pickup-time" class="block text-sm font-medium text-gray-700 mb-1">Best Before / Pickup By</label>
+                                <input type="text" id="pickup-time" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" placeholder="e.g., Must be picked up by 10 PM" required>
+                            </div>
+                            <!-- Location --><div>
+                                <label for="location" class="block text-sm font-medium text-gray-700 mb-1">Pickup Location</label>
+                                <input type="text" id="location" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" placeholder="e.g., PG Address, Koramangala" required>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <button type="submit" class="bg-gradient-to-r from-blue-600 to-blue-500 text-white py-3 px-8 rounded-lg font-semibold shadow-md hover:from-blue-700 hover:to-blue-600 transition-all duration-300 transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-paper-plane mr-2"></i>Submit Listing
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Tab Content: My Listings --><div id="pg-listings-tab" class="hidden">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">My Active Listings</h2>
+                    <div id="pg-listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- PG Listings will be dynamically inserted here --></div>
+                </div>
+
+                <!-- Tab Content: Fulfill Requests --><div id="fulfill-requests-tab" class="hidden">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Fulfill NGO Requests</h2>
+                    <div id="fulfill-requests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- NGO item requests will be dynamically inserted here --></div>
+                    <h2 class="text-2xl font-semibold text-gray-800 mt-12 mb-4">My Pledged Items</h2>
+                    <div id="pg-pledged-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Items pledged by this PG will be dynamically inserted here --></div>
+                </div>
+            </div>
+
+            <!-- ===== NGO View ===== --><div id="ngo-view" class="hidden w-full">
+                <!-- Tabs --><div class="mb-4 border-b border-gray-200">
+                    <nav class="flex -mb-px space-x-4 overflow-x-auto" aria-label="Tabs">
+                        <button class="tab-btn py-4 px-2 text-lg whitespace-nowrap" data-tab="ngo-listings">
+                            <i class="fa-solid fa-utensils mr-2"></i>Available Food
+                        </button>
+                        <button class="tab-btn py-4 px-2 text-lg whitespace-nowrap" data-tab="ngo-pickups">
+                            <i class="fa-solid fa-truck-pickup mr-2"></i>My Pickups
+                        </button>
+                        <button class="tab-btn py-4 px-2 text-lg whitespace-nowrap" data-tab="request-items">
+                            <i class="fa-solid fa-clipboard-list mr-2"></i>Request Items
+                        </button>
+                    </nav>
+                </div>
+                
+                <!-- Tab Content: Available Food --><div id="ngo-listings-tab">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Available Food Near You</h2>
+                    <div id="ngo-listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- NGO Listings will be dynamically inserted here --></div>
+                </div>
+                
+                <!-- Tab Content: My Pickups --><div id="ngo-pickups-tab" class="hidden">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">My Claimed Pickups</h2>
+                    <div id="ngo-pickups-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- NGO Pickups will be dynamically inserted here --></div>
+                </div>
+
+                <!-- Tab Content: Request Items --><div id="request-items-tab" class="hidden">
+                    <div class="bg-white p-8 rounded-xl shadow-xl shadow-slate-100">
+                        <form id="add-request-form" class="space-y-6">
+                            <h2 class="text-2xl font-semibold text-gray-800">Request Items You Need</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="item-name" class="block text-sm font-medium text-gray-700 mb-1">Item Name</label>
+                                    <input type="text" id="item-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., Aluminum Containers" required>
+                                </div>
+                                <div>
+                                    <label for="item-quantity" class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                                    <input type="text" id="item-quantity" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., 500" required>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <button type="submit" class="bg-gradient-to-r from-blue-600 to-blue-500 text-white py-3 px-8 rounded-lg font-semibold shadow-md hover:from-blue-700 hover:to-blue-600 transition-all duration-300 transform hover:-translate-y-0.5">
+                                    <i class="fa-solid fa-paper-plane mr-2"></i>Submit Request
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <h2 class="text-2xl font-semibold text-gray-800 mt-12 mb-4">My Active Requests</h2>
+                    <div id="ngo-requests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- NGO's own item requests will be dynamically inserted here --></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Custom Alert Modal ===== --><div id="alert-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+            <div class="bg-white rounded-xl shadow-2xl p-8 max-w-sm w-full text-center transform transition-all scale-95 opacity-0">
+                <div id="alert-icon" class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <!-- Icon will be set by JS --></div>
+                <h3 id="alert-title" class="text-2xl font-semibold text-gray-800 mb-2"></h3>
+                <p id="alert-message" class="text-gray-600 mb-6"></p>
+                <button id="alert-close-btn" class="w-full py-2 px-4 rounded-lg font-semibold text-white transition-colors duration-200">
+                    Close
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== NEW FOOTER SECTION ===== --><footer class="bg-gray-900 text-gray-400 pt-16 pb-8">
+        <div class="w-full max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Column 1: About & Logo --><div>
+                    <img src="https://assets-c3d32029-7b3b-486a-8488-8cd316499824.ms-azr.ms/assets/logo.png" alt="ZeroWasteByte Foundation Logo" class="h-9 mb-4">
+                    <p class="text-sm leading-relaxed">
+                        A technology-driven, non-profit platform dedicated to solving the twin problems of food waste and hunger. We connect those with surplus to those in need.
+                    </p>
+                </div>
+                
+                <!-- Column 2: Quick Links --><div>
+                    <h5 class="text-lg font-semibold text-white mb-4">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="public-nav-link-footer hover:text-white transition-colors" data-view="hero">Home</a></li>
+                        <li><a href="#" class="public-nav-link-footer hover:text-white transition-colors" data-view="about">About Us</a></li>
+                        <li><a href="#" class="public-nav-link-footer hover:text-white transition-colors" data-view="donate">Donate Now</a></li>
+                        <li><a href="#" class="public-nav-link-footer hover:text-white transition-colors" data-view="contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Follow Us --><div>
+                    <h5 class="text-lg font-semibold text-white mb-4">Follow Us</h5>
+                    <p class="text-sm mb-4">Stay updated with our latest impact stories and news.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" aria-label="Facebook" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f text-xl"></i></a>
+                        <a href="#" aria-label="Twitter" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-twitter text-xl"></i></a>
+                        <a href="#" aria-label="Instagram" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                        <a href="#" aria-label="LinkedIn" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-linkedin-in text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright Bar (like user's image) --><div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p class="mb-4 md:mb-0">© 2025 ZeroWasteByte Foundation. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition-colors">Terms & Conditions</a>
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- ===== END FOOTER SECTION ===== --><script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DUMMY DATA ---
+            const DUMMY_USERS = {
+                pg: { id: 'pg123', name: 'Paradise PG', role: 'PG Owner' },
+                ngo: { id: 'ngo456', name: 'Helping Hands Foundation', role: 'NGO' }
+            };
+
+            // --- STATE MANAGEMENT ---
+            let currentUser = null;
+            let listings = [];
+            let itemRequests = []; // New state for item requests
+
+            // --- LOCAL STORAGE ---
+            function loadFromStorage() {
+                const storedUser = localStorage.getItem('surplusUser');
+                const storedListings = localStorage.getItem('surplusListings');
+                const storedItemRequests = localStorage.getItem('surplusItemRequests');
+                
+                if (storedUser) {
+                    currentUser = JSON.parse(storedUser);
+                }
+                
+                if (storedListings) {
+                    listings = JSON.parse(storedListings);
+                } else {
+                    listings = [
+                        { id: 'l1', pgId: 'pg999', pgName: 'Shanti Niwas PG', foodName: 'Vegetable Biryani', quantity: 'Feeds 20-25', pickupTime: 'By 9:00 PM', location: 'BTM Layout, Bangalore', status: 'Available', claimedByNgoId: null, claimedByNgoName: null },
+                        { id: 'l2', pgId: 'pg123', pgName: 'Paradise PG', foodName: 'Roti and Paneer Curry', quantity: 'Feeds 8-10', pickupTime: 'By 10:00 PM', location: 'Koramangala 5th Block', status: 'Available', claimedByNgoId: null, claimedByNgoName: null }
+                    ];
+                }
+                
+                if (storedItemRequests) {
+                    itemRequests = JSON.parse(storedItemRequests);
+                } else {
+                    itemRequests = [
+                        { id: 'r1', ngoId: 'ngo456', ngoName: 'Helping Hands Foundation', itemName: 'Aluminum Containers (Medium)', quantity: '500', status: 'Needed', fulfilledByPgId: null, fulfilledByPgName: null },
+                        { id: 'r2', ngoId: 'ngo999', ngoName: 'Food for All', itemName: 'Large Paper Bags', quantity: '1000', status: 'Needed', fulfilledByPgId: null, fulfilledByPgName: null }
+                    ];
+                }
+                saveToStorage(); // Save initial data if it was missing
+            }
+
+            function saveToStorage() {
+                localStorage.setItem('surplusUser', JSON.stringify(currentUser));
+                localStorage.setItem('surplusListings', JSON.stringify(listings));
+                localStorage.setItem('surplusItemRequests', JSON.stringify(itemRequests));
+            }
+
+            // --- DOM ELEMENTS ---
+            const publicView = document.getElementById('public-view');
+            const mainApp = document.getElementById('main-app');
+            const pgView = document.getElementById('pg-view');
+            const ngoView = document.getElementById('ngo-view');
+            
+            const userNameEl = document.getElementById('user-name');
+            const userRoleEl = document.getElementById('user-role');
+            
+            // New Welcome Banner Elements
+            const welcomeBanner = document.getElementById('welcome-banner');
+            const welcomeUserName = document.getElementById('welcome-user-name');
+            const welcomeMessage = document.getElementById('welcome-message');
+
+            // Login Dropdown
+            const loginDropdownBtn = document.getElementById('login-dropdown-btn');
+            const loginDropdownMenu = document.getElementById('login-dropdown-menu');
+            
+            // Forms
+            const addFoodForm = document.getElementById('add-food-form');
+            const addRequestForm = document.getElementById('add-request-form');
+            const contactForm = document.getElementById('contact-form');
+
+            // Grids
+            const pgListingsGrid = document.getElementById('pg-listings-grid');
+            const ngoListingsGrid = document.getElementById('ngo-listings-grid');
+            const ngoPickupsGrid = document.getElementById('ngo-pickups-grid');
+            const ngoRequestsGrid = document.getElementById('ngo-requests-grid');
+            const fulfillRequestsGrid = document.getElementById('fulfill-requests-grid');
+            const pgPledgedGrid = document.getElementById('pg-pledged-grid');
+            // New: Public Fulfill Grid
+            const publicFulfillRequestsGrid = document.getElementById('public-fulfill-requests-grid');
+
+            // Alert Modal
+            const alertModal = document.getElementById('alert-modal');
+            const alertBox = alertModal.querySelector('div');
+            const alertIcon = document.getElementById('alert-icon');
+            const alertTitle = document.getElementById('alert-title');
+            const alertMessage = document.getElementById('alert-message');
+            const alertCloseBtn = document.getElementById('alert-close-btn');
+
+            // Public Nav
+            const publicNavLinks = document.getElementById('public-nav-links');
+            const publicViewSections = document.querySelectorAll('.public-view-section');
+
+            // Hero Buttons
+            const heroDonateBtn = document.getElementById('hero-donate-btn');
+            const heroListBtn = document.getElementById('hero-list-btn');
+
+            // New: Footer Links
+            const footerNavLinks = document.querySelectorAll('.public-nav-link-footer');
+
+            // --- CORE FUNCTIONS ---
+
+            function init() {
+                loadFromStorage();
+                if (currentUser) {
+                    showView('app');
+                } else {
+                    showView('login');
+                    renderPublicFulfillRequests(); // New: Render public requests on load
+                }
+                attachEventListeners();
+            }
+            
+            function login(role) {
+                currentUser = DUMMY_USERS[role];
+                saveToStorage();
+                showView('app');
+                loginDropdownMenu.classList.add('hidden'); // Close dropdown on login
+            }
+            
+            function logout() {
+                currentUser = null;
+                saveToStorage();
+                // New: Hide banner on logout
+                document.getElementById('welcome-banner').classList.add('hidden');
+                showView('login');
+            }
+
+            // Controls which main screen is visible
+            function showView(viewName) {
+                publicView.classList.add('hidden');
+                mainApp.classList.add('hidden');
+
+                if (viewName === 'login') {
+                    publicView.classList.remove('hidden');
+                    showPublicView('hero'); // Default to hero view
+                } else if (viewName === 'app') {
+                    mainApp.classList.remove('hidden');
+                    userNameEl.textContent = currentUser.name;
+                    userRoleEl.textContent = currentUser.role;
+
+                    // New: Populate and show welcome banner
+                    welcomeUserName.textContent = currentUser.name;
+                    if (currentUser.role === 'PG Owner') {
+                        welcomeMessage.textContent = "You're all set to list surplus and make a real difference.";
+                    } else {
+                        welcomeMessage.textContent = "Thank you for your work. Let's find some food to recover.";
+                    }
+                    welcomeBanner.classList.remove('hidden');
+                    
+                    if (currentUser.role === 'PG Owner') {
+                        pgView.classList.remove('hidden');
+                        ngoView.classList.add('hidden');
+                        renderPGView();
+                        handleTabSwitch(pgView, 'add-surplus');
+                    } else {
+                        pgView.classList.add('hidden');
+                        ngoView.classList.remove('hidden');
+                        renderNGOView();
+                        handleTabSwitch(ngoView, 'ngo-listings');
+                    }
+                }
+            }
+
+            // New function to handle public page navigation
+            function showPublicView(viewName) {
+                publicViewSections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                const activeSection = document.getElementById(`public-${viewName}-view`);
+                if (activeSection) {
+                    activeSection.classList.remove('hidden');
+                }
+
+                // Update active nav link
+                publicNavLinks.querySelectorAll('.public-nav-link').forEach(link => {
+                    if (link.dataset.view === viewName) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+
+            // Handles tab switching within a view
+            function handleTabSwitch(view, tabName) {
+                const tabs = view.querySelectorAll('.tab-btn');
+                // Select all tab content divs ONLY within the current view
+                const tabContents = view.querySelectorAll('[id$="-tab"]'); 
+                
+                tabs.forEach(tab => {
+                    if (tab.dataset.tab === tabName) {
+                        tab.classList.add('text-blue-600', 'border-blue-600', 'font-semibold');
+                        tab.classList.remove('text-gray-500', 'hover:text-gray-700', 'border-transparent', 'hover:border-gray-300', 'font-medium');
+                    } else {
+                        tab.classList.remove('text-blue-600', 'border-blue-600', 'font-semibold');
+                        tab.classList.add('text-gray-500', 'hover:text-gray-700', 'border-transparent', 'hover:border-gray-300', 'font-medium');
+                    }
+                });
+
+                // Updated: Add fade-in animation to tab content
+                tabContents.forEach(content => {
+                    if (content.id === `${tabName}-tab`) {
+                        content.classList.remove('hidden');
+                        content.classList.add('fade-in'); // Add animation
+                    } else {
+                        content.classList.add('hidden');
+                        content.classList.remove('fade-in'); // Remove animation
+                    }
+                });
+            }
+
+            // --- RENDERING FUNCTIONS ---
+            
+            function renderPGView() {
+                // Render "My Listings"
+                pgListingsGrid.innerHTML = '';
+                const myListings = listings.filter(l => l.pgId === currentUser.id);
+                pgListingsGrid.innerHTML = myListings.length === 0 ? 
+                    `<p class="text-gray-600 col-span-full">You have not listed any surplus items yet.</p>` :
+                    myListings.map(item => {
+                        const statusColor = item.status === 'Available' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800';
+                        const statusText = item.status === 'Available' ? 
+                            '<i class="fa-solid fa-check-circle mr-2"></i>Available' : 
+                            `<i class="fa-solid fa-truck-pickup mr-2"></i>Claimed by ${item.claimedByNgoName}`;
+                        return `
+                        <div class="bg-white p-6 rounded-xl shadow-lg shadow-slate-100 border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="text-xl font-semibold text-gray-800">${item.foodName}</h3>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full ${statusColor}">${statusText}</span>
+                            </div>
+                            <p class="text-gray-600 mb-4"><strong>Quantity:</strong> ${item.quantity}</p>
+                            <div class="space-y-2 text-sm text-gray-700">
+                                <p><i class="fa-solid fa-clock w-5 text-center mr-1 text-blue-500"></i> ${item.pickupTime}</p>
+                                <p><i class="fa-solid fa-location-dot w-5 text-center mr-1 text-blue-500"></i> ${item.location}</p>
+                            </div>
+                        </div>`;
+                    }).join('');
+
+                // Render "Fulfill Requests"
+                fulfillRequestsGrid.innerHTML = '';
+                const neededItems = itemRequests.filter(r => r.status === 'Needed');
+                fulfillRequestsGrid.innerHTML = neededItems.length === 0 ?
+                    `<p class="text-gray-600 col-span-full">There are no active item requests from NGOs right now.</p>` :
+                    neededItems.map(item => `
+                        <div class="bg-white p-6 rounded-xl shadow-lg shadow-slate-100 border border-gray-100 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800">${item.itemName}</h3>
+                                <p class="text-sm font-medium text-gray-500 mb-3">from ${item.ngoName}</p>
+                                <p class="text-gray-700 mb-6"><strong>Quantity Needed:</strong> ${item.quantity}</p>
+                            </div>
+                            <button data-id="${item.id}" class="pledge-btn w-full bg-gradient-to-r from-green-600 to-green-500 text-white py-3 px-6 rounded-lg font-semibold shadow-md hover:from-green-700 hover:to-green-600 transition-all duration-300 transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-box-open mr-2"></i>Pledge to Fulfill
+                            </button>
+                        </div>
+                    `).join('');
+
+                // Render "My Pledged Items"
+                pgPledgedGrid.innerHTML = '';
+                const pledgedItems = itemRequests.filter(r => r.fulfilledByPgId === currentUser.id);
+                pgPledgedGrid.innerHTML = pledgedItems.length === 0 ?
+                    `<p class="text-gray-600 col-span-full">You have not pledged to fulfill any requests yet.</p>` :
+                    pledgedItems.map(item => `
+                        <div class="bg-white p-6 rounded-xl shadow-lg shadow-blue-50 border border-blue-200">
+                            <h3 class="text-xl font-semibold text-gray-800">${item.itemName}</h3>
+                            <p class="text-sm font-medium text-gray-500 mb-3">for ${item.ngoName}</p>
+                            <p class="text-gray-700 mb-4"><strong>Quantity Pledged:</strong> ${item.quantity}</p>
+                            <p class="font-semibold text-blue-700"><i class="fa-solid fa-check-circle mr-2"></i> Pledged</p>
+                        </div>
+                    `).join('');
+            }
+            
+            function renderNGOView() {
+                // Render "Available Food"
+                ngoListingsGrid.innerHTML = '';
+                const availableListings = listings.filter(l => l.status === 'Available');
+                ngoListingsGrid.innerHTML = availableListings.length === 0 ?
+                    `<p class="text-gray-600 col-span-full">There are no available surplus items right now. Check back soon!</p>` :
+                    availableListings.map(item => `
+                        <div class="bg-white p-6 rounded-xl shadow-lg shadow-slate-100 border border-gray-100 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800">${item.foodName}</h3>
+                                <p class="text-sm font-medium text-gray-500 mb-3">from ${item.pgName}</p>
+                                <p class="text-gray-700 mb-4"><strong>Quantity:</strong> ${item.quantity}</p>
+                                <div class="space-y-2 text-sm text-gray-700 mb-6">
+                                    <p><i class="fa-solid fa-clock w-5 text-center mr-1 text-blue-500"></i> ${item.pickupTime}</p>
+                                    <p><i class="fa-solid fa-location-dot w-5 text-center mr-1 text-blue-500"></i> ${item.location}</p>
+                                </div>
+                            </div>
+                            <button data-id="${item.id}" class="claim-btn w-full bg-gradient-to-r from-green-600 to-green-500 text-white py-3 px-6 rounded-lg font-semibold shadow-md hover:from-green-700 hover:to-green-600 transition-all duration-300 transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-check mr-2"></i>Claim This Food
+                            </button>
+                        </div>
+                    `).join('');
+            }
+
+            // New: Render Public "Fulfill Requests" Section
+            function renderPublicFulfillRequests() {
+                if (!publicFulfillRequestsGrid) return; // Only run if on public view
+
+                publicFulfillRequestsGrid.innerHTML = '';
+                const neededItems = itemRequests.filter(r => r.status === 'Needed');
+                
+                publicFulfillRequestsGrid.innerHTML = neededItems.length === 0 ?
+                    `<p class="text-gray-600 col-span-full">All item requests are currently fulfilled. Thank you!</p>` :
+                    neededItems.map(item => `
+                        <div class="bg-white p-6 rounded-xl shadow-lg shadow-slate-100 border border-gray-100 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800">${item.itemName}</h3>
+                                <p class="text-sm font-medium text-gray-500 mb-3">from ${item.ngoName}</p>
+                                <p class="text-gray-700 mb-6"><strong>Quantity Needed:</strong> ${item.quantity}</p>
+                            </div>
+                            <button class="public-fulfill-btn w-full bg-gradient-to-r from-green-600 to-green-500 text-white py-3 px-6 rounded-lg font-semibold shadow-md hover:from-green-700 hover:to-green-600 transition-all duration-300 transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-right-to-bracket mr-2"></i>Log in to Fulfill
+                            </button>
+                        </div>
+                    `).join('');
+            }
+
+            // --- EVENT HANDLERS ---
+
+            function handleAddFoodSubmit(e) {
+                e.preventDefault();
+                const newListing = {
+                    id: 'l' + Date.now(), pgId: currentUser.id, pgName: currentUser.name,
+                    foodName: document.getElementById('food-name').value,
+                    quantity: document.getElementById('food-quantity').value,
+                    pickupTime: document.getElementById('pickup-time').value,
+                    location: document.getElementById('location').value,
+                    status: 'Available', claimedByNgoId: null, claimedByNgoName: null
+                };
+                listings.push(newListing);
+                saveToStorage();
+                showAppAlert('success', 'Listing Added!', 'Your surplus food is now visible to NGOs.');
+                addFoodForm.reset();
+                handleTabSwitch(pgView, 'pg-listings');
+                renderPGView();
+            }
+            
+            function handleAddRequestSubmit(e) {
+                e.preventDefault();
+                const newItemRequest = {
+                    id: 'r' + Date.now(), ngoId: currentUser.id, ngoName: currentUser.name,
+                    itemName: document.getElementById('item-name').value,
+                    quantity: document.getElementById('item-quantity').value,
+                    status: 'Needed', fulfilledByPgId: null, fulfilledByPgName: null
+                };
+                itemRequests.push(newItemRequest);
+                saveToStorage();
+                showAppAlert('success', 'Request Added!', 'Your item request is now visible to PG Owners.');
+                addRequestForm.reset();
+                renderNGOView(); // Re-render to show the new request in "My Active Requests"
+                renderPublicFulfillRequests(); // New: Update public list
+            }
+            
+            function handleContactFormSubmit(e) {
+                e.preventDefault();
+                // In a real app, this would send data to a server
+                showAppAlert('success', 'Message Sent!', 'Thank you for contacting us. We will get back to you soon.');
+                contactForm.reset();
+                showPublicView('hero'); // Go back to home after sending
+            }
+
+            function handleClaimClick(e) {
+                if (!e.target.classList.contains('claim-btn')) return;
+                const listingId = e.target.dataset.id;
+                const item = listings.find(l => l.id === listingId);
+                if (item) {
+                    item.status = 'Claimed';
+                    item.claimedByNgoId = currentUser.id;
+                    item.claimedByNgoName = currentUser.name;
+                    saveToStorage();
+                    showAppAlert('success', 'Food Claimed!', `Please pick up from ${item.pgName} by ${item.pickupTime}.`);
+                    renderNGOView();
+                    handleTabSwitch(ngoView, 'ngo-pickups');
+                }
+            }
+
+            function handlePledgeClick(e) {
+                if (!e.target.classList.contains('pledge-btn')) return;
+                const requestId = e.target.dataset.id;
+                const item = itemRequests.find(r => r.id === requestId);
+                if (item) {
+                    item.status = 'Fulfilled';
+                    item.fulfilledByPgId = currentUser.id;
+                    item.fulfilledByPgName = currentUser.name;
+                    saveToStorage();
+                    showAppAlert('success', 'Request Pledged!', `Thank you for supporting ${item.ngoName}.`);
+                    renderPGView(); // Re-render PG view to update both grids
+                    renderPublicFulfillRequests(); // New: Update public list
+                }
+            }
+
+            // New: Handle click on public fulfill button
+            function handlePublicFulfillClick(e) {
+                if (!e.target.closest('.public-fulfill-btn')) return;
+                e.preventDefault();
+                // Scroll to top and open login dropdown
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                loginDropdownBtn.click();
+            }
+
+            // --- ALERT MODAL ---
+            function showAppAlert(type, title, message) {
+                alertTitle.textContent = title;
+                alertMessage.textContent = message;
+                if (type === 'success') {
+                    alertIcon.innerHTML = `<i class="fa-solid fa-check text-4xl text-green-500 transform scale-125"></i>`;
+                    alertIcon.className = "w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 bg-green-100";
+                    alertCloseBtn.className = "w-full py-2 px-4 rounded-lg font-semibold text-white bg-green-600 hover:bg-green-700";
+                } else {
+                    alertIcon.innerHTML = `<i class="fa-solid fa-exclamation-triangle text-4xl text-red-500 transform scale-125"></i>`;
+                    alertIcon.className = "w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 bg-red-100";
+                    alertCloseBtn.className = "w-full py-2 px-4 rounded-lg font-semibold text-white bg-red-600 hover:bg-red-600";
+                }
+                alertModal.classList.remove('hidden');
+                setTimeout(() => {
+                    alertBox.classList.add('scale-100', 'opacity-100');
+                    alertBox.classList.remove('scale-95', 'opacity-0');
+                }, 10);
+            }
+
+            function closeAppAlert() {
+                alertBox.classList.add('scale-95', 'opacity-0');
+                alertBox.classList.remove('scale-100', 'opacity-100');
+                setTimeout(() => {
+                    alertModal.classList.add('hidden');
+                }, 200);
+            }
+
+// --- EVENT LISTENERS ---
+            function attachEventListeners() {
+                // Login buttons
+                document.getElementById('login-pg').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    login('pg');
+                });
+                document.getElementById('login-ngo').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    login('ngo');
+                });
+                document.getElementById('logout-btn').addEventListener('click', logout);
+                
+                // Login dropdown toggle
+                loginDropdownBtn.addEventListener('click', () => {
+                    loginDropdownMenu.classList.toggle('hidden');
+                });
+                // Close dropdown if clicking outside
+                document.addEventListener('click', (e) => {
+                    const container = document.getElementById('login-dropdown-container');
+                    if (container && !container.contains(e.target)) {
+                        loginDropdownMenu.classList.add('hidden');
+                    }
+                });
+                
+                // Public page navigation
+                publicNavLinks.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const navLink = e.target.closest('.public-nav-link');
+                    if (navLink) {
+                        showPublicView(navLink.dataset.view);
+                    }
+                });
+
+                // Hero CTA Buttons
+                heroDonateBtn.addEventListener('click', () => showPublicView('donate'));
+                heroListBtn.addEventListener('click', () => { 
+                    loginDropdownBtn.click();
+                    // Optional: scroll to navbar if it's off-screen, but it should be sticky or at top
+                });
+
+                // Forms
+                if(addFoodForm) addFoodForm.addEventListener('submit', handleAddFoodSubmit);
+                if(addRequestForm) addRequestForm.addEventListener('submit', handleAddRequestSubmit);
+                if(contactForm) contactForm.addEventListener('submit', handleContactFormSubmit);
+                
+                // Tab navigation
+                pgView.querySelector('nav')?.addEventListener('click', (e) => {
+                    if (e.target.closest('.tab-btn')) {
+                        handleTabSwitch(pgView, e.target.closest('.tab-btn').dataset.tab);
+                    }
+                });
+                ngoView.querySelector('nav')?.addEventListener('click', (e) => {
+                    if (e.target.closest('.tab-btn')) {
+                        handleTabSwitch(ngoView, e.target.closest('.tab-btn').dataset.tab);
+                    }
+                });
+
+                // Event delegation for buttons
+                ngoListingsGrid.addEventListener('click', handleClaimClick);
+                fulfillRequestsGrid.addEventListener('click', handlePledgeClick);
+                // New: Event delegation for public fulfill buttons
+                publicFulfillRequestsGrid.addEventListener('click', handlePublicFulfillClick);
+                
+                // Alert modal close
+                alertCloseBtn.addEventListener('click', closeAppAlert);
+                alertModal.addEventListener('click', (e) => {
+                    if (e.target === alertModal) {
+                        closeAppAlert();
+                    }
+                });
+
+                // New: Footer link navigation
+                footerNavLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const viewName = link.dataset.view;
+                        // If user is not logged in, just switch the view
+                        if (!currentUser) {
+                            showPublicView(viewName);
+                            window.scrollTo(0, 0); // Scroll to top
+                        } else {
+                            // If logged in, log out and then show the view
+                            logout();
+                            // We need a slight delay for the view to update
+                            setTimeout(() => {
+                                showPublicView(viewName);
+                                window.scrollTo(0, 0); // Scroll to top
+                            }, 50);
+                        }
+                    });
+                });
+            }
+
+            // --- START THE APP ---
+            init();
+        });
+    </script>
+</body>
+</html>
